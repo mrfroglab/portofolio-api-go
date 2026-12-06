@@ -12,6 +12,7 @@ import (
 	"github.com/mrfroglab/portofolio-api-go/internal/httpx"
 	"github.com/mrfroglab/portofolio-api-go/internal/orgexp"
 	"github.com/mrfroglab/portofolio-api-go/internal/project"
+	"github.com/mrfroglab/portofolio-api-go/internal/prompt"
 	"github.com/mrfroglab/portofolio-api-go/internal/sitecontent"
 	"github.com/mrfroglab/portofolio-api-go/internal/testimonial"
 	"github.com/mrfroglab/portofolio-api-go/internal/token"
@@ -46,6 +47,7 @@ func New(d app.Deps) http.Handler {
 	authapi.Register(mux, d)
 	token.Register(mux, d)
 	project.Register(mux, d)
+	prompt.Register(mux, d)
 	testimonial.Register(mux, d)
 	blog.Register(mux, d)
 	orgexp.Register(mux, d)
